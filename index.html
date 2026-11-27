@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ski &amp; Snowboard School — Find Your Kind of Winter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body class="on-home">
+
+  <!-- ======================================================================
+       SHARED SVG DEFS: LED DOT-MATRIX HALO FILTER
+       ====================================================================== -->
+  <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
+    <defs>
+      <pattern id="ledGridPattern" width="7" height="7" patternUnits="userSpaceOnUse">
+        <circle cx="3.5" cy="3.5" r="2.95" fill="#FFFFFF" />
+      </pattern>
+      <mask id="ledDotsMask" x="0" y="0" width="1920" height="1200" maskUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="1920" height="1200" fill="url(#ledGridPattern)" />
+      </mask>
+      <filter id="ledDotMatrix" x="-15%" y="-15%" width="130%" height="130%">
+        <feGaussianBlur stdDeviation="0.55" result="soft" />
+        <feMerge>
+          <feMergeNode in="soft" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- ======================================================================
+       GLOBAL FLOATING NAVIGATION PILL + LANGUAGE & REGION POPOVER
+       ====================================================================== -->
+  <header class="site-navbar-wrap">
+    <nav class="site-navbar" aria-label="Main navigation">
+      <div class="nav-left">
+        <button class="nav-brand" onclick="navigate('home')">
+          <span id="nav-brand-1">SKI &amp; SNOW</span>
+          <span id="nav-brand-2">SCHOOL</span>
+        </button>
+
+        <button class="nav-icon-circle" id="nav-search-btn" onclick="navigate('search', { focusSearch: true })" aria-label="Search">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+          </svg>
+        </button>
+
+        <div class="nav-links">
+          <button class="nav-link" id="nav-link-lessons" onclick="navigate('lessons')">Lessons</button>
+          <button class="nav-link" id="nav-link-school" onclick="navigate('school')">Our school</button>
+          <button class="nav-link" id="nav-link-faq" onclick="navigate('faq')">FAQ</button>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-lang-btn" id="nav-lang-trigger" onclick="toggleLangPopover(event)">EU</button>
+
+        <button class="nav-icon-circle" id="nav-account-btn" onclick="navigate('account')" aria-label="Account">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="8" r="4"></circle>
+            <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6H5z"></path>
+          </svg>
+        </button>
+
+        <button class="btn-chrome nav-book-btn" onclick="navigate('book')">
+          <span id="nav-book-lbl">Book a lesson</span>
+          <span class="arrow-ne">&#8599;</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Language & Region Popover -->
+    <div class="lang-popover" id="lang-popover" onclick="event.stopPropagation()">
+      <div class="lang-pop-head">
+        <div class="lang-pop-title" id="lp-title">Language &amp; region</div>
+        <button class="lang-pop-close" onclick="closeLangPopover()" aria-label="Close">&times;</button>
+      </div>
+      <div class="lang-pop-eyebrow" id="lp-lang-lbl">LANGUAGE</div>
+      <button class="lang-option selected" id="lp-opt-eu" onclick="selectPendingLang('eu')">English</button>
+      <button class="lang-option" id="lp-opt-ru" onclick="selectPendingLang('ru')">Русский</button>
+
+      <div class="lang-pop-eyebrow" style="margin-top:18px;" id="lp-reg-lbl">REGION</div>
+      <div class="lang-region-val" id="lp-reg-val">International / EU</div>
+
+      <button class="btn-chrome lang-apply-btn" onclick="applyLanguageChoice()">
+        <span id="lp-apply-lbl">Apply preferences</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN DYNAMIC VIEW CONTAINER
+       ====================================================================== -->
+  <main id="app-screens">
+
+    <!-- 1. HOME SCREEN -->
+    <section class="screen active" id="screen-home">
+      <div class="home-hero" id="home-hero-box">
+        <!-- High-Resolution Full-Bleed PNG Skier Hero Photo (Zero black top bar!) -->
+        <div class="hero-bg-photo-wrap">
+          <picture>
+            <source media="(max-width: 819px)" srcset="assets/hero-skier-hd.jpg" />
+            <img src="assets/hero-skier-pro.png" alt="Skier in mountains" class="hero-bg-photo" id="hero-skier-img" />
+          </picture>
+          <div class="hero-bg-fade"></div>
+        </div>
+
+        <!-- Curved Yellow LED Dot-Matrix Halo Text -->
+        <svg class="hero-led-halo" viewBox="0 0 1920 1165" aria-hidden="true">
+          <defs>
+            <path id="haloArcTopEcho" d="M 412,485 C 520,210 1395,210 1515,485" />
+            <path id="haloArcTopMain" d="M 382,425 C 505,148 1415,148 1545,425" />
+            <path id="haloArcBotEcho" d="M 430,785 C 610,1115 1310,1115 1495,785" />
+            <path id="haloArcBotMain" d="M 398,735 C 595,1075 1330,1075 1525,735" />
+          </defs>
+          <g mask="url(#ledDotsMask)">
+            <text class="led-arc-echo">
+              <textPath href="#haloArcTopEcho" startOffset="50%" text-anchor="middle" id="halo-top-echo">Do you want to learn</textPath>
+            </text>
+            <text class="led-arc-main">
+              <textPath href="#haloArcTopMain" startOffset="50%" text-anchor="middle" id="halo-top-main">Do you want to learn</textPath>
+            </text>
+            <text class="led-arc-echo">
+              <textPath href="#haloArcBotEcho" startOffset="50%" text-anchor="middle" id="halo-bot-echo">how to ski or snowboard?</textPath>
+            </text>
+            <text class="led-arc-main">
+              <textPath href="#haloArcBotMain" startOffset="50%" text-anchor="middle" id="halo-bot-main">how to ski or snowboard?</textPath>
+            </text>
+          </g>
+        </svg>
+
+        <!-- Left & Right Flowing Liquid Chrome Sculptures -->
+        <canvas class="liquid-chrome-canvas chrome-hero-left" data-chrome="heroLeft" data-chrome-mode="0.2"></canvas>
+        <canvas class="liquid-chrome-canvas chrome-hero-right" data-chrome="heroRight" data-chrome-mode="0.5"></canvas>
+
+        <!-- Bottom 3-Column Hero Statement -->
+        <div class="hero-bottom-bar apple-reveal is-visible">
+          <h1 class="hero-stmt-left" id="home-hero-left">Do you want to learn how to ski or snowboard?</h1>
+          <div class="hero-center-cta">
+            <button class="btn-dark-pill" onclick="navigate('lessons')">
+              <span id="home-hero-btn">Explore lessons</span>
+              <span>&rarr;</span>
+            </button>
+          </div>
+          <p class="hero-stmt-right" id="home-hero-right">We’ll help you learn and get you up on skis or a snowboard.</p>
+        </div>
+      </div>
+
+      <!-- Neon Marquee Ticker (Moved Higher!) -->
+      <div class="home-marquee">
+        <div class="marquee-track" id="home-marquee-track">
+          <span class="marquee-item">CHASE THE POWDER &bull; NO LIMITS &bull; PURE ADRENALINE &bull; </span>
+          <span class="marquee-item">CHASE THE POWDER &bull; NO LIMITS &bull; PURE ADRENALINE &bull; </span>
+          <span class="marquee-item">CHASE THE POWDER &bull; NO LIMITS &bull; PURE ADRENALINE &bull; </span>
+          <span class="marquee-item">CHASE THE POWDER &bull; NO LIMITS &bull; PURE ADRENALINE &bull; </span>
+        </div>
+      </div>
+
+      <!-- Section 01: Find Your Ride + Giant T Liquid Chrome + Hover Offer Arches -->
+      <div class="home-sec-01">
+        <canvas class="liquid-chrome-canvas chrome-sec01-t" data-chrome="sectionT" data-chrome-mode="1.0"></canvas>
+
+        <div class="sec01-left apple-reveal">
+          <div class="eyebrow-lime" id="home-s1-eyebrow">01 / FIND YOUR RIDE</div>
+          <h2 class="sec01-title pre-line" id="home-s1-title">Two ways to fall
+for the
+mountains.</h2>
+          <p class="sec01-body pre-line" id="home-s1-p1">Find your balance. Link your turns.
+Make the whole mountain your playground.</p>
+          <p class="sec01-body pre-line" id="home-s1-p2">From your first glide to flowing down the hill.
+Learn to ride with control and your own style.</p>
+
+          <div class="eyebrow-lime sec01-sub-eyebrow" id="home-s1-sub-eyebrow">START RIDING / LEVEL UP</div>
+          <h3 class="sec01-sub-title pre-line" id="home-s1-sub-title">SKI LESSONS
+AND
+SNOWBOARD
+LESSONS</h3>
+          <button class="btn-dark-pill" onclick="navigate('lessons')">
+            <span id="home-s1-btn">Explore lessons</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <div class="sec01-arches apple-reveal delay-1">
+          <!-- Left Arch Card with Interactive Hover Offer -->
+          <div class="arch-card" onclick="navigate('snow-details')">
+            <img src="assets/nitro-grab.jpg" alt="Snowboard offer" />
+            <div class="arch-offer-overlay">
+              <span class="arch-offer-badge" id="arch1-badge">SPECIAL OFFER · SNOWBOARD</span>
+              <div class="arch-offer-title" id="arch1-title">First Ride &amp; Style Pack</div>
+              <div class="arch-offer-meta" id="arch1-meta">2 hrs · 1-on-1 Coaching + Video Review</div>
+              <p class="arch-offer-desc" id="arch1-desc">Find your stance, master smooth edge transitions and ride down with confidence from day one.</p>
+              <button type="button" class="btn-chrome arch-offer-btn" onclick="event.stopPropagation(); navigate('book', { discipline: 'snow', formatIdx: 0 })">
+                <span id="arch1-btn">Claim snowboard offer</span>
+                <span class="arrow-ne">&#8599;</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Arch Card with Interactive Hover Offer -->
+          <div class="arch-card" onclick="navigate('ski-details')">
+            <img src="assets/snowboard-sun.jpg" alt="Ski & Freeride offer" />
+            <div class="arch-offer-overlay">
+              <span class="arch-offer-badge" id="arch2-badge">SPECIAL OFFER · SKI &amp; FREERIDE</span>
+              <div class="arch-offer-title" id="arch2-title">All-Mountain Turn Pack</div>
+              <div class="arch-offer-meta" id="arch2-meta">3 hrs · Private or Friends + Gear Check</div>
+              <p class="arch-offer-desc" id="arch2-desc">Personalised guidance on snow, speed control and clean linked turns across the mountain.</p>
+              <button type="button" class="btn-chrome arch-offer-btn" onclick="event.stopPropagation(); navigate('book', { discipline: 'ski', formatIdx: 0 })">
+                <span id="arch2-btn">Claim ski offer</span>
+                <span class="arrow-ne">&#8599;</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 02: Lime Yellow Our Approach -->
+      <div class="home-sec-02">
+        <div class="apple-reveal">
+          <div class="eyebrow-dark" id="home-s2-eyebrow">02 / OUR APPROACH</div>
+          <div class="sec02-top">
+            <h2 class="sec02-title pre-line" id="home-s2-title">Less overthinking.
+More good turns.</h2>
+            <p class="sec02-lead pre-line" id="home-s2-lead">A little courage. The right
+guidance.
+And a whole lot of fresh air.</p>
+          </div>
+          <div class="sec02-divider"></div>
+          <div class="sec02-cols">
+            <div class="clickable" onclick="navigate('school')">
+              <div class="sec02-col-title" id="home-s2-c1-t">YOUR PACE</div>
+              <p class="sec02-col-text pre-line" id="home-s2-c1-p">A lesson shaped around your experience,
+confidence and goals.</p>
+            </div>
+            <div class="clickable" onclick="navigate('lessons')">
+              <div class="sec02-col-title" id="home-s2-c2-t">YOUR KIND OF LEARNING</div>
+              <p class="sec02-col-text pre-line" id="home-s2-c2-p">Focused one-to-one coaching or the
+energy of learning together.</p>
+            </div>
+            <div class="clickable" onclick="navigate('school')">
+              <div class="sec02-col-title" id="home-s2-c3-t">THE MOUNTAIN, TOGETHER</div>
+              <p class="sec02-col-text pre-line" id="home-s2-c3-p">Clear guidance and encouragement,
+from the first lift to the last run.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 03: How It Works + Zero-Seam Melting Chrome Drip Wave -->
+      <div class="home-sec-03">
+        <canvas class="liquid-chrome-canvas chrome-sec02-drip" data-chrome="sectionDrip" data-chrome-mode="2.0"></canvas>
+
+        <div class="apple-reveal">
+          <div class="eyebrow-lime" id="home-s3-eyebrow">03 / HOW IT WORKS</div>
+          <h2 class="sec03-title" id="home-s3-title">Your first run starts here.</h2>
+          <div class="sec03-divider"></div>
+          <div class="sec03-steps">
+            <div class="step-card-interactive clickable" onclick="navigate('find-lesson')">
+              <div class="step-num">01</div>
+              <div class="step-title" id="home-s3-st1-t">Pick your ride</div>
+              <p class="step-text pre-line" id="home-s3-st1-p">Skis or snowboard? Tell us what
+you want to try and where you’re at.</p>
+              <span class="step-inline-link" id="home-s3-st1-l">Choose your level &rarr;</span>
+            </div>
+            <div class="step-card-interactive clickable" onclick="navigate('school')">
+              <div class="step-num">02</div>
+              <div class="step-title" id="home-s3-st2-t">Meet your coach</div>
+              <p class="step-text pre-line" id="home-s3-st2-p">We’ll help choose a lesson that
+fits your level and your plans.</p>
+              <span class="step-inline-link" id="home-s3-st2-l">About our coaches &rarr;</span>
+            </div>
+            <div class="step-card-interactive clickable" onclick="navigate('book')">
+              <div class="step-num">03</div>
+              <div class="step-title" id="home-s3-st3-t">Make your first turns</div>
+              <p class="step-text pre-line" id="home-s3-st3-p">Meet on the snow, get comfortable
+and build your confidence, turn by turn.</p>
+              <span class="step-inline-link" id="home-s3-st3-l">Book your day &rarr;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 04: A Coach In Your Corner -->
+      <div class="home-sec-04">
+        <div class="sec04-photo-wrap apple-reveal clickable" onclick="navigate('school')">
+          <img src="assets/coach-duo.jpg" alt="Coach and rider on snow" />
+        </div>
+        <div class="apple-reveal delay-1">
+          <div class="eyebrow-lime" id="home-s4-eyebrow">04 / GOOD PEOPLE. GREAT TURNS.</div>
+          <h2 class="sec04-title pre-line" id="home-s4-title">A coach in
+your corner.</h2>
+          <p class="sec04-text pre-line" id="home-s4-text">No pressure to be a natural. Just patient guidance,
+helpful feedback and a little more confidence
+with every run.</p>
+          <div class="sec04-mini-divider"></div>
+          <div class="sec04-minis">
+            <div>
+              <div class="sec04-mini-title" id="home-s4-m1-t">ONE-TO-ONE</div>
+              <p class="sec04-mini-text pre-line" id="home-s4-m1-p">Space to ask questions.
+Time to find your rhythm.</p>
+            </div>
+            <div>
+              <div class="sec04-mini-title" id="home-s4-m2-t">ALL LEVELS WELCOME</div>
+            </div>
+          </div>
+          <button class="btn-dark-pill" onclick="navigate('school')">
+            <span id="home-s4-btn">Meet our school</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Section 05: Good Questions -> Leads to FAQ! -->
+      <div class="home-sec-05">
+        <div class="apple-reveal">
+          <div class="eyebrow-lime" id="home-s5-eyebrow">05 / BEFORE YOU GO</div>
+          <h2 class="sec05-title" id="home-s5-title">Good questions.</h2>
+          <p class="sec05-lead" id="home-s5-lead">A little preparation goes a long way.</p>
+          <button class="btn-dark-pill" onclick="navigate('faq')">
+            <span id="home-s5-btn">Open full FAQ</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <div class="home-qa-list apple-reveal delay-1" id="home-qa-list"></div>
+      </div>
+
+      <!-- Section 06: One Mountain + Full Home Footer -->
+      <div class="home-sec-06">
+        <div class="apple-reveal">
+          <div class="sec06-top">
+            <h2 class="sec06-title pre-line" id="home-s6-title">ONE MOUNTAIN.
+YOUR OWN WAY.</h2>
+            <p class="sec06-lead pre-line" id="home-s6-lead">Ski or snowboard. First turns or fresh
+challenges.
+Let’s find your next day on the snow.</p>
+          </div>
+
+          <div class="sec06-actions">
+            <button class="btn-chrome" onclick="navigate('book')">
+              <span id="home-s6-book">Book a lesson</span>
+              <span class="arrow-ne">&#8599;</span>
+            </button>
+            <button class="btn-outline-pill" onclick="navigate('contact')">
+              <span id="home-s6-ask">Ask a question</span>
+              <span>&#8599;</span>
+            </button>
+            <button class="btn-outline-pill" onclick="navigate('lessons')">
+              <span id="home-s6-explore">Explore lessons</span>
+              <span>&#8599;</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="home-footer-line"></div>
+        <div class="home-footer-head">
+          <div class="home-footer-brand" id="hf-brand">SKI &amp; SNOWBOARD SCHOOL</div>
+          <button class="footer-region-pill" onclick="scrollToAndOpenLang()">
+            <span id="hf-region">International / EN</span>
+            <span>&#8964;</span>
+          </button>
+        </div>
+
+        <div class="home-footer-grid">
+          <div>
+            <div class="footer-col-title" id="hf-c1-t">ON THE SNOW</div>
+            <div class="footer-col-links">
+              <button class="footer-link" id="hf-ski" onclick="navigate('ski-details')">Ski lessons</button>
+              <button class="footer-link" id="hf-snow" onclick="navigate('snow-details')">Snowboard lessons</button>
+              <button class="footer-link" id="hf-first" onclick="navigate('find-lesson')">Your first lesson</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title" id="hf-c2-t">THE SCHOOL</div>
+            <div class="footer-col-links">
+              <button class="footer-link" id="hf-approach" onclick="navigate('school')">Our approach</button>
+              <button class="footer-link" id="hf-coaching" onclick="navigate('school')">Coaching</button>
+              <button class="footer-link" id="hf-qa" onclick="navigate('faq')">Questions &amp; answers</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title" id="hf-c3-t">LET'S TALK</div>
+            <div class="footer-col-links">
+              <button class="footer-link" id="hf-book" onclick="navigate('book')">Book a lesson</button>
+              <button class="footer-link" id="hf-ask" onclick="navigate('contact')">Ask a question</button>
+              <button class="footer-link" id="hf-choose" onclick="navigate('find-lesson')">Choose your lesson</button>
+            </div>
+          </div>
+          <div>
+            <div class="footer-col-title" id="hf-c4-t">LEGAL</div>
+            <div class="footer-col-links">
+              <button class="footer-link" id="hf-offer" onclick="openLegalModal('offer')">Public offer</button>
+              <button class="footer-link" id="hf-privacy" onclick="openLegalModal('privacy')">Privacy policy</button>
+              <button class="footer-link" id="hf-consent" onclick="openLegalModal('consent')">Personal data consent</button>
+              <button class="footer-link" id="hf-cancel" onclick="openLegalModal('cancel')">Cancellation policy</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-footer-bottom">
+          <span id="hf-copy">&copy; Ski &amp; Snowboard School</span>
+          <span id="hf-made">Made for the mountains.</span>
+          <button class="footer-cookie-btn" id="hf-cookie" onclick="openCookieModal()">Cookie settings</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. LESSONS CATALOGUE SCREEN -->
+    <section class="screen" id="screen-lessons">
+      <div class="subpage-body" id="lessons-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 3. SKI LESSONS DETAILS SCREEN -->
+    <section class="screen" id="screen-ski-details">
+      <div class="subpage-body" id="ski-details-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 4. SNOWBOARD LESSONS DETAILS SCREEN -->
+    <section class="screen" id="screen-snow-details">
+      <div class="subpage-body" id="snow-details-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 5. FIND A LESSON — QUESTIONS -->
+    <section class="screen" id="screen-find-lesson">
+      <div class="subpage-body" id="quiz-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 6. FIND A LESSON — RECOMMENDATION -->
+    <section class="screen" id="screen-recommendation">
+      <div class="subpage-body" id="rec-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 7. OUR SCHOOL SCREEN -->
+    <section class="screen" id="screen-school">
+      <div class="subpage-body" id="school-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 8. FAQ SCREEN -->
+    <section class="screen" id="screen-faq">
+      <div class="subpage-body" id="faq-mount"></div>
+      <div class="faq-bottom-band" id="faq-bottom-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 9. BOOK A LESSON SCREEN -->
+    <section class="screen" id="screen-book">
+      <div class="subpage-body" id="book-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 10. ASK A QUESTION / CONTACT SCREEN -->
+    <section class="screen" id="screen-contact">
+      <div class="subpage-body" id="contact-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 11. SEARCH SCREEN -->
+    <section class="screen" id="screen-search">
+      <div class="subpage-body" id="search-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+    <!-- 12. ACCOUNT SIGN IN & CHECK INBOX SCREEN -->
+    <section class="screen" id="screen-account">
+      <div class="subpage-body" id="account-mount"></div>
+      <div class="sub-footer" data-subfooter></div>
+    </section>
+
+  </main>
+
+  <!-- COOKIE PREFERENCES MODAL -->
+  <div class="modal-backdrop" id="cookie-modal" onclick="closeCookieModal()">
+    <div class="cookie-modal-box" onclick="event.stopPropagation()" id="cookie-modal-inner"></div>
+  </div>
+
+  <!-- LEGAL DOCUMENT MODAL -->
+  <div class="modal-backdrop" id="legal-modal" onclick="closeLegalModal()">
+    <div class="cookie-modal-box" style="width:780px;" onclick="event.stopPropagation()" id="legal-modal-inner"></div>
+  </div>
+
+  <!-- Smooth Notification Toast -->
+  <div class="apple-toast" id="apple-toast"></div>
+
+  <script src="assets/chrome-data.js"></script>
+  <script src="i18n.js"></script>
+  <script src="chrome-shader.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
