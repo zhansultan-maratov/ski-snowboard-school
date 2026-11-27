@@ -131,7 +131,7 @@ function isMobileLayout() {
 }
 function swapHeavyImagesForMobile() {
   if (!document.body.classList.contains("is-mobile")) return;
-  document.querySelectorAll('img[src="assets/hero-skier-pro.png"]').forEach((img) => {
+  document.querySelectorAll('img[src="assets/hero-skier.jpg"]').forEach((img) => {
     img.src = "assets/hero-skier-hd.jpg";
   });
 }
@@ -635,7 +635,7 @@ function renderLessonsScreen(inPlace = false) {
       <div class="lessons-grid-all">
         <div>
           <div class="lesson-card-photo" onclick="navigate('ski-details')">
-            <img src="assets/hero-skier-pro.png" alt="Ski lessons" />
+            <img src="assets/hero-skier.jpg" alt="Ski lessons" />
           </div>
           <div class="eyebrow-lime">${escapeHtml(L.skiEyebrow)}</div>
           <h2 class="lesson-card-title" onclick="navigate('ski-details')">${escapeHtml(L.skiTitle)}</h2>
@@ -672,7 +672,7 @@ function renderLessonsScreen(inPlace = false) {
     cardsAreaHtml = `
       <div class="lessons-single-feature">
         <div class="lessons-single-photo" onclick="navigate('ski-details')">
-          <img src="assets/hero-skier-pro.png" alt="Ski lessons" />
+          <img src="assets/hero-skier.jpg" alt="Ski lessons" />
         </div>
         <div>
           <div class="eyebrow-lime">${escapeHtml(L.skiEyebrow)}</div>
@@ -768,7 +768,7 @@ function renderDisciplineDetail(type, inPlace = false) {
   const isSki = type === "ski";
   const D = isSki ? t().skiDetails : t().snowDetails;
   const mountId = isSki ? "ski-details-mount" : "snow-details-mount";
-  const imgSrc = isSki ? "assets/hero-skier-pro.png" : "assets/snowboard-sun.jpg";
+  const imgSrc = isSki ? "assets/hero-skier.jpg" : "assets/snowboard-sun.jpg";
   const rev = inPlace ? "apple-reveal is-visible" : "apple-reveal";
 
   document.getElementById(mountId).innerHTML = `
@@ -959,7 +959,7 @@ function renderRecommendationScreen(inPlace = false) {
   const lvlLabel = qz.levelIdx === 0 ? Q.optFirst : qz.levelIdx === 1 ? Q.optBuild : Q.optImprove;
   const fmtLabel = isPriv ? Q.optPrivate : Q.optFriends;
 
-  const imgSrc = isSki ? "assets/hero-skier-pro.png" : "assets/snowboard-sun.jpg";
+  const imgSrc = isSki ? "assets/hero-skier.jpg" : "assets/snowboard-sun.jpg";
   const why1Title = isSki
     ? qz.levelIdx === 0 ? Q.why1SkiTitle : Q.why1SkiBuildTitle
     : qz.levelIdx === 0 ? Q.why1SnowTitle : Q.why1SnowBuildTitle;
